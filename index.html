@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a2a6b">
+<title>Okuvu Parish – St Paul’s Church of Uganda</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+</head>
+<body>
+<div id="splash">
+  <div>
+    <div class="crest" aria-hidden="true">✝</div>
+    <p>Jesus is the true vine</p>
+  </div>
+</div>
+
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <b>Okuvu Parish</b>
+      <span>St Paul’s Church of Uganda</span>
+    </div>
+    <button class="ib" id="themeBtn" type="button" aria-label="Toggle theme">◐</button>
+    <button class="ib" id="statusBtn" type="button" aria-label="Backend status" title="Checking API...">●</button>
+  </header>
+
+  <section class="hero">
+    <h1>Abide in the True Vine</h1>
+    <p>Welcome to Okuvu Parish — worship, bulletins, prayer, giving, and fellowship.</p>
+    <small><span class="live-pill"><i></i>LIVE</span> Sundays 8:00 AM &amp; 10:30 AM EAT</small>
+  </section>
+
+  <section class="svc">
+    <div class="t">
+      <b>Next Service Countdown</b>
+      <span id="nextSvcLabel">Sunday Main Service</span>
+    </div>
+    <div class="cd" id="countdown">--:--:--</div>
+  </section>
+
+  <div class="sec">
+    <h2>Parish Hub</h2>
+    <button type="button" id="refreshAllBtn">Sync</button>
+  </div>
+
+  <div class="grid">
+    <button class="tile" type="button" data-tab="services">
+      <div class="ar" style="background:var(--navy)">⛪</div>
+      <b>Services &amp; Live</b>
+      <span>Watch, stream &amp; chat</span>
+    </button>
+    <button class="tile" type="button" data-tab="notices">
+      <div class="ar" style="background:var(--blue)">📢</div>
+      <b>Notices &amp; Events</b>
+      <span>Bulletins &amp; calendar</span>
+    </button>
+    <button class="tile" type="button" data-tab="prayers">
+      <div class="ar" style="background:var(--purple)">🙏</div>
+      <b>Prayer Wall</b>
+      <span>Submit &amp; pray together</span>
+    </button>
+    <button class="tile" type="button" data-tab="give">
+      <div class="ar" style="background:#177e5b">💝</div>
+      <b>Give &amp; Tithe</b>
+      <span>Mobile Money &amp; receipts</span>
+    </button>
+  </div>
+
+  <main id="main"></main>
+</div>
+
+<nav>
+  <div class="in">
+    <button class="on" type="button" data-tab="home"><span>Home</span></button>
+    <button type="button" data-tab="services"><span>Live</span></button>
+    <button class="mid" type="button" data-tab="give"><span class="c">+</span><span>Give</span></button>
+    <button type="button" data-tab="notices"><span>Notices</span></button>
+    <button type="button" data-tab="prayers"><span>Prayers</span></button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" hidden></div>
+<script src="/app.js" defer></script>
+</body>
+</html>
