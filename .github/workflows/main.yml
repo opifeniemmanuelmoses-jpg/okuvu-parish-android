@@ -45,6 +45,7 @@ jobs:
 
       - name: Build Debug APK
         run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
