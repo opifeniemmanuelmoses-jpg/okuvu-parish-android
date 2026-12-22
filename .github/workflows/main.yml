@@ -18,16 +18,16 @@ jobs:
           node-version: 20
           cache: npm
 
-      - name: Install dependencies & prepare web assets
+      - name: Install dependencies & copy ALL web files
         run: |
           npm install
+          rm -rf www
           mkdir -p www
-          if [ -f "public/index.html" ]; then
+          if [ -d "public" ] && [ -f "public/index.html" ]; then
             cp -r public/* www/
-          elif [ -f "index.html" ] && [ ! -f "www/index.html" ]; then
-            cp index.html www/
-            [ -f "styles.css" ] && cp styles.css www/
-            [ -f "app.js" ] && cp app.js www/
+          else
+            # Copy everything except android, server, node_modules, and hidden files
+            find . -maxdepth 1 -not -name '.' -not -name '..' -not -name '.git*' -not -name 'android' -not -name 'www' -not -name 'node_modules' -not -name 'server' -not -name 'package*.json' -not -name 'capacitor.config.js' -not -name 'README.md' -not -name '.env*' -exec cp -r {} www/ \;
           fi
           if [ ! -d "android" ]; then
             npx cap add android
