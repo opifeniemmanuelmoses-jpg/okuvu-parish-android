@@ -18,9 +18,17 @@ jobs:
           node-version: 20
           cache: npm
 
-      - name: Install dependencies & add/sync Capacitor Android
+      - name: Install dependencies & prepare web assets
         run: |
           npm install
+          mkdir -p www
+          if [ -f "public/index.html" ]; then
+            cp -r public/* www/
+          elif [ -f "index.html" ] && [ ! -f "www/index.html" ]; then
+            cp index.html www/
+            [ -f "styles.css" ] && cp styles.css www/
+            [ -f "app.js" ] && cp app.js www/
+          fi
           if [ ! -d "android" ]; then
             npx cap add android
           fi
